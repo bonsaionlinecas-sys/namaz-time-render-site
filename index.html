@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Переведите григорианскую дату в календарь хиджры. Сравните табличный метод и Умм аль-Кура, узнайте день недели и проверьте соседние даты.">
+  <meta name="theme-color" content="#15294b">
+  <title>Календарь хиджры — перевод даты и соседние дни | Namaz Time</title>
+  <link rel="stylesheet" href="./dates.css">
+  <script defer src="./dates.js"></script>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namaz-time.onrender.com/">
+<link rel="alternate" hreflang="ru" href="https://namaz-time.onrender.com/">
+<link rel="alternate" hreflang="en" href="https://namaz-time.onrender.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://namaz-time.onrender.com/">
+</head>
+<body data-same="Оба метода дают одну дату." data-different="Методы дают разные даты. Для религиозной даты сверяйтесь с сообщением вашей общины." data-error="Выберите корректную дату с 1950 по 2100 год." data-unsupported="Этот браузер не поддерживает один из календарей." data-empty="Календарь появится после выбора даты.">
+  <a class="skip" href="#date-tool">К календарю</a>
+  <header class="navigation">
+    <a href="./" class="brand">Namaz Time</a>
+    <nav aria-label="Разделы"><a href="#meaning">Что означает дата по хиджре</a><a href="./en/" lang="en" hreflang="en">English</a></nav>
+  </header>
+  <main>
+    <div class="outset">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Календарь хиджры</h1>
+          <p>Выберите день в обычном календаре и найдите соответствующую дату хиджры. Два метода рядом помогают заметить расхождение перед тем, как внести дату в личный календарь.</p>
+        </div>
+        <div class="moon-mark" aria-hidden="true"><span></span></div>
+      </section>
+      <section class="calendar" id="date-tool" aria-labelledby="choose-title">
+        <div class="chooser">
+          <h2 id="choose-title">Выберите дату</h2>
+          <form id="choose-date">
+            <label for="gregorian">Григорианская дата</label>
+            <input type="date" id="gregorian" required min="1950-01-01" max="2100-12-31">
+            <div class="form-actions">
+              <button type="submit">Показать дату</button>
+              <button id="today" type="button" class="secondary">Сегодня</button>
+            </div>
+          </form>
+          <div class="step-buttons">
+            <button id="previous" type="button" class="secondary">Предыдущий день</button>
+            <button id="next" type="button" class="secondary">Следующий день</button>
+          </div>
+          <noscript><p>Календарь появится после выбора даты.</p></noscript>
+        </div>
+        <div class="results">
+          <div class="selected-day"><p class="small-note">Выбранный день</p><p id="chosen-day">Календарь появится после выбора даты.</p></div>
+          <div class="method-results">
+            <div><h3>Табличный метод</h3><p id="civil-result">—</p></div>
+            <div><h3>Умм аль-Кура</h3><p id="umm-result">—</p></div>
+          </div>
+          <p id="comparison" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+    <div class="lower">
+      <section class="adjacent" aria-labelledby="nearby-heading">
+        <h2 id="nearby-heading">Соседние даты</h2>
+        <p>Выберите день в списке, чтобы подробнее сравнить две календарные даты.</p>
+        <ul id="days" aria-label="Соседние даты"></ul>
+      </section>
+      <section class="explanation" id="meaning">
+        <h2>Что означает дата по хиджре</h2>
+        <div class="note-list"><article><h3>Два способа обозначить один день</h3><p>Табличный календарь строится по повторяющимся правилам. Умм аль-Кура — отдельный календарный вариант, применяемый в Саудовской Аравии. Соседние даты особенно полезны возле начала месяца, когда методы могут показывать разные числа.</p></article><article><h3>Календарный расчёт и местное объявление</h3><p>Когда община определяет начало месяца по наблюдению молодого серпа, решение зависит от принятого порядка и местных данных. Само новолуние и первый видимый серп — разные события. Наблюдаемая видимость зависит, среди прочего, от положения наблюдателя и состояния неба.</p></article><article><h3>Как использовать это при планировании</h3><p>Перенесите дату из календаря, чтобы посмотреть день недели и соседние дни. Начало или конец поста, праздничные молитвы и точное время намаза проверяйте по актуальным объявлениям и расписанию вашего города.</p></article></div>
+      </section>
+      <aside class="references">
+        <div><h2>Как выполняется расчёт</h2><p>Преобразование делает встроенный календарь браузера. Полдень UTC служит технической точкой для выбранной гражданской даты. Это предотвращает сдвиг даты при открытии страницы в другом часовом поясе. Час захода солнца для вашей местности при этом не рассчитывается.</p></div>
+        <div><h2>Источники</h2><ul>
+          <li><a href="https://cldr.unicode.org/translation/displaynames/locale-option-names-key">Unicode CLDR — варианты исламского календаря</a></li>
+          <li><a href="https://aa.usno.navy.mil/faq/islamic">Военно-морская обсерватория США — исламский календарь</a></li>
+          <li><a href="https://aa.usno.navy.mil/faq/crescent">Военно-морская обсерватория США — видимость серпа</a></li>
+        </ul></div>
+      </aside>
+    </div>
+  </main>
+  <footer>Namaz Time · Справочник календарных дат</footer>
+</body>
+</html>

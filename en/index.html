@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert a Gregorian date to Hijri, compare the tabular and Umm al-Qura calendars, and check the weekday and surrounding dates.">
+  <meta name="theme-color" content="#15294b">
+  <title>Hijri Calendar Date Explorer | Namaz Time</title>
+  <link rel="stylesheet" href="../dates.css">
+  <script defer src="../dates.js"></script>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://namaz-time.onrender.com/en/">
+<link rel="alternate" hreflang="ru" href="https://namaz-time.onrender.com/">
+<link rel="alternate" hreflang="en" href="https://namaz-time.onrender.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://namaz-time.onrender.com/">
+</head>
+<body data-same="Both methods give the same date." data-different="The methods give different dates. Check the announcement from your community for a religious date." data-error="Choose a valid date from 1950 through 2100." data-unsupported="This browser does not support one of the calendars." data-empty="Choose a date to open the calendar.">
+  <a class="skip" href="#date-tool">Skip to date explorer</a>
+  <header class="navigation">
+    <a href="./" class="brand">Namaz Time</a>
+    <nav aria-label="Sections"><a href="#meaning">How to read a Hijri date</a><a href="../" lang="ru" hreflang="ru">Русский</a></nav>
+  </header>
+  <main>
+    <div class="outset">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Hijri date explorer</h1>
+          <p>Choose a civil date to see its weekday and Hijri equivalents. Compare two calculation methods before adding a date to your own calendar.</p>
+        </div>
+        <div class="moon-mark" aria-hidden="true"><span></span></div>
+      </section>
+      <section class="calendar" id="date-tool" aria-labelledby="choose-title">
+        <div class="chooser">
+          <h2 id="choose-title">Choose a date</h2>
+          <form id="choose-date">
+            <label for="gregorian">Gregorian date</label>
+            <input type="date" id="gregorian" required min="1950-01-01" max="2100-12-31">
+            <div class="form-actions">
+              <button type="submit">Show date</button>
+              <button id="today" type="button" class="secondary">Today</button>
+            </div>
+          </form>
+          <div class="step-buttons">
+            <button id="previous" type="button" class="secondary">Previous day</button>
+            <button id="next" type="button" class="secondary">Next day</button>
+          </div>
+          <noscript><p>Choose a date to open the calendar.</p></noscript>
+        </div>
+        <div class="results">
+          <div class="selected-day"><p class="small-note">Selected day</p><p id="chosen-day">Choose a date to open the calendar.</p></div>
+          <div class="method-results">
+            <div><h3>Tabular Hijri</h3><p id="civil-result">—</p></div>
+            <div><h3>Umm al-Qura</h3><p id="umm-result">—</p></div>
+          </div>
+          <p id="comparison" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+    <div class="lower">
+      <section class="adjacent" aria-labelledby="nearby-heading">
+        <h2 id="nearby-heading">Surrounding dates</h2>
+        <p>Select a day in the list to see both calendar readings in more detail.</p>
+        <ul id="days" aria-label="Surrounding dates"></ul>
+      </section>
+      <section class="explanation" id="meaning">
+        <h2>How to read a Hijri date</h2>
+        <div class="note-list"><article><h3>Two ways to label a day</h3><p>The tabular calendar uses a repeating rule for month lengths. Umm al-Qura is a distinct Saudi calendar variant. Nearby dates are useful around the start of a month, when two methods may label a day differently.</p></article><article><h3>Calculated dates and local announcements</h3><p>Communities that determine the start of a month by crescent sighting follow their local observation or announcement policy. A new moon and a visible young crescent are different events. Where the observer is and how clear the sky is can affect visibility.</p></article><article><h3>Use the date before you look up the time</h3><p>Check the weekday and the surrounding dates when making a note or looking for a timetable. Consult an up-to-date timetable for your location and community announcements for fasting days, holiday prayers and local prayer times.</p></article></div>
+      </section>
+      <aside class="references">
+        <div><h2>How the conversion works</h2><p>The browser’s built-in calendar performs the conversion. It anchors the selected civil date at noon UTC so the date stays stable when the page opens in another time zone. The converter does not calculate the local sunset that may mark the beginning of a religious day.</p></div>
+        <div><h2>References</h2><ul>
+          <li><a href="https://cldr.unicode.org/translation/displaynames/locale-option-names-key">Unicode CLDR calendar identifiers</a></li>
+          <li><a href="https://aa.usno.navy.mil/faq/islamic">U.S. Naval Observatory — the Islamic calendar</a></li>
+          <li><a href="https://aa.usno.navy.mil/faq/crescent">U.S. Naval Observatory — crescent visibility</a></li>
+        </ul></div>
+      </aside>
+    </div>
+  </main>
+  <footer>Namaz Time · Calendar date reference</footer>
+</body>
+</html>
